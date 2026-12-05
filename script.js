@@ -44,7 +44,7 @@
 
   /* ---------- Rotating role ---------- */
   const roleEl = $('#role');
-  const roles = ['Land Surveyor?', 'Quantity Estimator?', 'CAD & Civil 3D Drafter?', 'Systems Developer?'];
+  const roles = ['Land Surveyor?', 'Quantity Estimator?', 'Architectural Drafter?', 'CAD & Civil 3D Drafter?', 'Systems Developer?'];
   if (!reduceMotion) {
     let ri = 0, ci = roles[0].length, deleting = true;
     const tick = () => {
