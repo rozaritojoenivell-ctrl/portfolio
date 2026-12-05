@@ -46,7 +46,7 @@
       else if (deleting && ci === 0) { deleting = false; ri = (ri + 1) % roles.length; delay = 280; }
       setTimeout(tick, delay);
     };
-    setTimeout(tick, 2600);
+    setTimeout(tick, 4600);
   }
 
   /* ---------- Contour canvas ---------- */
@@ -134,6 +134,37 @@
     });
   }, { threshold: 0.12 });
   $$('.reveal, [data-count]').forEach(el => io.observe(el));
+
+  /* ---------- Intro video with chapter flow ---------- */
+  const video = $('#introVideo');
+  if (video) {
+    const frame = $('#viewfinder');
+    const chapters = $$('#flow li');
+    const starts = chapters.map(li => +li.dataset.t);
+    const sync = () => {
+      const t = video.currentTime, dur = video.duration || 59;
+      const live = frame.classList.contains('started');
+      let idx = 0;
+      starts.forEach((s, i) => { if (t >= s) idx = i; });
+      chapters.forEach((li, i) => {
+        li.classList.toggle('active', live && i === idx);
+        li.classList.toggle('done', live && i < idx);
+        const end = i < starts.length - 1 ? starts[i + 1] : dur;
+        const p = !live || i > idx ? 0 : i < idx ? 1 : Math.min(1, (t - starts[i]) / (end - starts[i]));
+        $('.bar', li).style.width = (p * 100) + '%';
+      });
+    };
+    video.addEventListener('timeupdate', sync);
+    video.addEventListener('seeked', sync);
+    video.addEventListener('play', () => { frame.classList.add('started', 'playing'); sync(); });
+    video.addEventListener('pause', () => frame.classList.remove('playing'));
+    video.addEventListener('ended', () => { frame.classList.remove('playing', 'started'); sync(); });
+    $('#introPlay').addEventListener('click', () => video.play());
+    chapters.forEach((li, i) => $('button', li).addEventListener('click', () => {
+      video.currentTime = starts[i];
+      video.play();
+    }));
+  }
 
   /* ---------- Project filter ---------- */
   const filters = $$('.filter');
