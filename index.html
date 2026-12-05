@@ -3,11 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Joenivell Rozarito — Land Surveyor · Estimator · Systems Developer</title>
-<meta name="description" content="Joenivell Rozarito: Land Surveyor and Civil Engineering graduate with 20+ years on oil and gas, infrastructure and building projects in Saudi Arabia, Qatar and the Philippines. Surveying, estimation, drafting and systems development for contractors and small businesses.">
-<meta property="og:title" content="Joenivell Rozarito — Land Surveyor · Estimator · Systems Developer">
-<meta property="og:description" content="20+ years of survey work on Saudi Aramco, NEOM, Riyadh Metro and Qatargas projects. Now offering remote surveying support, estimation, drafting and systems development.">
+<title>Joenivell Rozarito — Remote Land Surveyor, Estimator &amp; CAD Drafter</title>
+<meta name="description" content="Hire Joenivell Rozarito: Land Surveyor with 20+ years on Saudi Aramco, NEOM, Riyadh Metro and Qatargas projects. Survey drafting, quantity take-off, AutoCAD and Civil 3D drawings and custom tools. Available now, remote from the Philippines.">
+<link rel="canonical" href="https://rozaritojoenivell-ctrl.github.io/portfolio/">
+<meta property="og:title" content="Joenivell Rozarito — Land Surveyor, Estimator &amp; CAD Drafter for Hire">
+<meta property="og:description" content="20+ years on Saudi Aramco, NEOM, Riyadh Metro and Qatargas projects. Survey drafting, quantity take-off, drawings and custom tools. Available now for remote work.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://rozaritojoenivell-ctrl.github.io/portfolio/">
+<meta property="og:image" content="https://rozaritojoenivell-ctrl.github.io/portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c1722">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c1722'/%3E%3Ccircle cx='32' cy='32' r='14' fill='none' stroke='%23ff6a1a' stroke-width='4'/%3E%3Cpath d='M32 8v16M32 40v16M8 32h16M40 32h16' stroke='%23ff6a1a' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,14 +21,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script>try{if(sessionStorage.getItem('introSeen')){document.documentElement.classList.add('no-intro')}else{sessionStorage.setItem('introSeen','1')}}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Joenivell Rozarito","jobTitle":"Land Surveyor","url":"https://rozaritojoenivell-ctrl.github.io/portfolio/","address":{"@type":"PostalAddress","addressLocality":"Tubao","addressRegion":"La Union","addressCountry":"PH"},"alumniOf":"University of the Visayas","knowsAbout":["Land surveying","Setting-out","As-built surveys","Quantity take-off","AutoCAD","Autodesk Civil 3D","Claude Code"],"sameAs":["https://www.linkedin.com/in/joenivell-rozarito-a10663454/","https://www.onlinejobs.ph/jobseekers/info/5568031","https://github.com/rozaritojoenivell-ctrl"]}
+</script>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <div class="loader" aria-hidden="true">
   <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="40" fill="none" stroke="currentColor" stroke-width="4"/><path d="M60 6v22M60 92v22M6 60h22M92 60h22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle class="pip" cx="60" cy="60" r="5" fill="currentColor" stroke="none"/></svg>
   <p class="mono">Acquiring target · E 412 356 · N 1 806 442</p>
   <p class="loader-name">Joenivell Rozarito</p>
 </div>
-<a class="skip" href="#about">Skip to content</a>
+<a class="skip" href="#services">Skip to content</a>
 
 <header class="nav" id="nav">
   <a class="brand" href="#home" aria-label="Joenivell Rozarito, home">
@@ -31,15 +41,14 @@
   </a>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><span></span><span></span></button>
   <nav class="nav-links" id="navLinks" aria-label="Sections">
-    <a href="#home">Home</a>
     <a href="#intro">Intro</a>
-    <a href="#about">About</a>
-    <a href="#journey">Journey</a>
-    <a href="#expertise">Expertise</a>
-    <a href="#skills">Skills</a>
+    <a href="#services">Services</a>
+    <a href="#why">Why Me</a>
     <a href="#projects">Projects</a>
-    <a href="#tool">Tool</a>
-    <a href="#credentials">Credentials</a>
+    <a href="#tools">Live Tools</a>
+    <a href="#process">Process</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
     <a class="btn btn-accent btn-sm" href="#contact">Hire Me</a>
   </nav>
 </header>
@@ -49,13 +58,13 @@
   <canvas id="contours" aria-hidden="true"></canvas>
   <div class="hero-grid" aria-hidden="true"></div>
   <div class="hero-inner">
-    <p class="mono tag">// Land Surveyor · Estimator · Systems Builder</p>
-    <h1>Hi, I’m a<br><span class="role" id="role">Land Surveyor</span><span class="caret" aria-hidden="true"></span></h1>
-    <p class="lede">20+ years setting out pipelines, roads and high-rise buildings across Saudi Arabia, Qatar and the Philippines. Today I also prepare estimates and drawings, and build software systems for contractors and small businesses.</p>
+    <p class="avail mono"><span class="dot live"></span>Available now · Full-time · Remote<span class="tz">&nbsp;(UTC+8)</span></p>
+    <h1>Need a<br><span class="role" id="role">Land Surveyor?</span><span class="caret" aria-hidden="true"></span></h1>
+    <p class="lede">I’m Joenivell Rozarito. For 20+ years I have set out pipelines, roads and high-rise buildings on Saudi Aramco, NEOM, Riyadh Metro and Qatargas projects. Now I prepare survey plans, quantity estimates and drawings, and build software tools, remotely from the Philippines.</p>
     <div class="hero-cta">
-      <a class="btn btn-accent" href="#projects">View My Work</a>
-      <a class="btn btn-ghost" href="#intro"><span class="tri" aria-hidden="true"></span>Watch My Intro</a>
-      <a class="btn btn-ghost" href="#contact">Contact Me</a>
+      <a class="btn btn-accent" href="#contact">Hire Me</a>
+      <a class="btn btn-ghost" href="#intro"><span class="tri" aria-hidden="true"></span>Watch My 59-Second Intro</a>
+      <a class="btn btn-ghost" href="#tools">Try My Tools</a>
     </div>
   </div>
   <div class="readout mono" id="readout" aria-hidden="true">
@@ -64,8 +73,20 @@
     <span>Z <b id="rZ">128.440</b></span>
   </div>
   <p class="mono hero-loc">// Tubao, La Union, Philippines<br>16.35° N · 120.41° E · Open to remote work</p>
-  <a class="scroll-cue mono" href="#about" aria-label="Scroll down">Scroll ↓</a>
+  <a class="scroll-cue mono" href="#intro" aria-label="Scroll down">Scroll ↓</a>
 </section>
+
+<div class="ticker">
+  <p class="mono ticker-label">Project experience</p>
+  <div class="ticker-track">
+    <ul>
+      <li>Saudi Aramco Fadhili Gas Plant</li><li>NEOM Mountain Roads</li><li>Trojena Base Camp</li><li>Riyadh Metro</li><li>Qatargas 2, Ras Laffan</li><li>SADARA Jubail</li><li>KAMC Maternity Hospital</li><li>Najran Cement</li><li>Gateway Mall, Cubao</li>
+    </ul>
+    <ul aria-hidden="true">
+      <li>Saudi Aramco Fadhili Gas Plant</li><li>NEOM Mountain Roads</li><li>Trojena Base Camp</li><li>Riyadh Metro</li><li>Qatargas 2, Ras Laffan</li><li>SADARA Jubail</li><li>KAMC Maternity Hospital</li><li>Najran Cement</li><li>Gateway Mall, Cubao</li>
+    </ul>
+  </div>
+</div>
 
 <section class="stats" aria-label="Career highlights">
   <div class="stat"><b data-count="20" data-suffix="+">20+</b><span>years in the field</span></div>
@@ -102,123 +123,88 @@
   </div>
 </section>
 
-<section class="section" id="about">
-  <div class="wrap two-col">
-    <div class="reveal">
-      <p class="mono eyebrow">01 — About</p>
-      <h2>I’m Joenivell Rozarito</h2>
-      <p>A Land Surveyor and Civil Engineering graduate based in La Union, Philippines. I have spent more than two decades on site, turning design drawings into exact positions on the ground for Saudi Aramco pipelines, NEOM mountain roads, the Riyadh Metro, the Qatargas 2 project and high-rise towers in Metro Manila.</p>
-      <p>Site work taught me to be exact, to document everything and to finish what I start. I bring the same habits to desk work: quantity estimates, architectural and plumbing drawings, and software tools I build with Claude Code to make engineering work faster.</p>
-      <p>I am open to remote and freelance work with contractors, engineering firms and small businesses, and to on-site surveying roles.</p>
-    </div>
-    <aside class="fieldbook reveal" aria-label="Quick facts">
-      <p class="mono fb-title">FIELD BOOK · PAGE 01</p>
-      <dl>
-        <div><dt>Role</dt><dd>Land Surveyor</dd></div>
-        <div><dt>Degree</dt><dd>BS Civil Engineering, University of the Visayas</dd></div>
-        <div><dt>Experience</dt><dd>2003 – present</dd></div>
-        <div><dt>Sectors</dt><dd>Oil &amp; gas, infrastructure, buildings</dd></div>
-        <div><dt>Software</dt><dd>AutoCAD, Civil 3D, Excel, Claude Code</dd></div>
-        <div><dt>Base</dt><dd>Tubao, La Union, PH</dd></div>
-        <div><dt>Status</dt><dd><span class="dot"></span>Available now</dd></div>
-      </dl>
-    </aside>
-  </div>
-</section>
-
-<section class="section alt" id="journey">
+<section class="section" id="services">
   <div class="wrap">
     <div class="head reveal">
-      <p class="mono eyebrow">02 — Journey</p>
-      <h2>From Cubao to the Mountains of NEOM</h2>
-      <p class="sub">Every station on the line, in order.</p>
-    </div>
-    <ol class="timeline">
-      <li class="reveal"><span class="mono yr">1997 – 2003</span><div><h3>BS Civil Engineering, University of the Visayas</h3><p>The engineering foundation behind everything that followed.</p></div></li>
-      <li class="reveal"><span class="mono yr">2003 – 2005</span><div><h3>Surveyor, ARDJ Builders</h3><p>First site: building construction at Araneta Center, including the Gateway Mall in Cubao, Quezon City.</p></div></li>
-      <li class="reveal"><span class="mono yr">2005 – 2006</span><div><h3>Project Surveyor, CE Construction Corporation</h3><p>High-rise building project in Makati for Robinsons Land Corporation.</p></div></li>
-      <li class="reveal"><span class="mono yr">2006 – 2008</span><div><h3>Land Surveyor, WGI–AJES Consortium</h3><p>Pipelines and port facilities on the Qatargas 2 project, Ras Laffan Industrial City, Qatar.</p></div></li>
-      <li class="reveal"><span class="mono yr">2009 – 2011</span><div><h3>Land Surveyor, Haef Al-Khatani Cont. Est.</h3><p>Tunnels, roads, runways and bridges in Riyadh for the Arriyadh Development Authority, plus volume and quantity estimation and shop drawings.</p></div></li>
-      <li class="reveal"><span class="mono yr">2012 – 2026</span><div><h3>Land Surveyor, Nesma &amp; Partners Contracting</h3><p>Fourteen years across Saudi Arabia: SADARA Jubail, Najran Cement, Saudi Aramco SGU, Riyadh Metro, KAMC maternity hospital, NEOM mountain roads and Trojena, and the Fadhili Gas Plant pipelines.</p></div></li>
-      <li class="reveal now"><span class="mono yr">2026 →</span><div><h3>Freelance: Surveying, Estimation &amp; Systems</h3><p>Remote survey drafting and data processing, estimates and drawings, and software tools built with Claude Code.</p></div></li>
-    </ol>
-  </div>
-</section>
-
-<section class="section" id="expertise">
-  <div class="wrap">
-    <div class="head reveal">
-      <p class="mono eyebrow">03 — Expertise</p>
+      <p class="mono eyebrow">01 — Services</p>
       <h2>What I Can Do for Your Project</h2>
-      <p class="sub">Field accuracy, desk discipline and working software, from one person.</p>
+      <p class="sub">Field accuracy, desk discipline and working software, from one person. Each service lists what you receive.</p>
     </div>
     <div class="cards">
       <article class="card reveal">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v8M14 40l10-22 10 22M18 32h12" /><circle cx="24" cy="14" r="4"/></svg>
-        <h3>Land Surveying &amp; Setting-Out</h3>
+        <h3>Land Surveying &amp; Survey Drafting</h3>
         <p>Topographic surveys, stake-out, as-built surveys and horizontal and vertical control for pipelines, roads and buildings.</p>
+        <ul class="gets"><li>Survey plans, profiles and cross-sections in Civil 3D</li><li>As-built drawings</li><li>Setting-out data and coordinate lists</li></ul>
+        <a class="ask" href="#contact">Ask about this →</a>
       </article>
       <article class="card reveal">
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="3"/><path d="M16 14h16M16 22h4M24 22h4M32 22h0M16 29h4M24 29h4M16 36h4M24 36h4M32 29v7"/></svg>
         <h3>Quantity Take-Off &amp; Estimation</h3>
         <p>Earthwork cut and fill volumes, material quantities and cost estimates for civil, architectural and plumbing works.</p>
+        <ul class="gets"><li>Cut and fill volume computations</li><li>Material quantities taken from your drawings</li><li>Quantity sheets and estimates in Excel</li></ul>
+        <a class="ask" href="#contact">Ask about this →</a>
       </article>
       <article class="card reveal">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36M10 40V20l14-12 14 12v20M20 40V28h8v12"/></svg>
         <h3>Architectural &amp; Engineering Drafting</h3>
         <p>Architectural plans and shop drawings in AutoCAD, plus survey plans, profiles and cross-sections in Civil 3D.</p>
+        <ul class="gets"><li>Architectural plans in AutoCAD</li><li>Shop drawings</li><li>DWG files and PDF sheets ready to print</li></ul>
+        <a class="ask" href="#contact">Ask about this →</a>
       </article>
       <article class="card reveal">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 14h14v8h18v12M8 14v-4M8 14v4M40 34v6M34 40h12M22 22v-4"/></svg>
         <h3>Plumbing Layouts &amp; Estimates</h3>
         <p>Plumbing layouts and the pipe, fitting and fixture quantities that go with them.</p>
+        <ul class="gets"><li>Plumbing layout drawings</li><li>Pipe, fitting and fixture quantity lists</li></ul>
+        <a class="ask" href="#contact">Ask about this →</a>
       </article>
       <article class="card reveal">
         <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="26" rx="3"/><path d="M16 18l-5 4 5 4M32 18l5 4-5 4M27 16l-6 12M16 42h16"/></svg>
         <h3>Systems Development</h3>
         <p>Web tools and small business systems, such as calculators, trackers and dashboards, built with Claude Code and AI-assisted development.</p>
+        <ul class="gets"><li>Calculators, trackers and dashboards</li><li>Tools your team opens in any browser</li><li>Four working samples on this page</li></ul>
+        <a class="ask" href="#tools">Try the samples →</a>
       </article>
       <article class="card reveal">
         <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h18l8 8v28H12zM30 6v8h8M18 24h12M18 31h12M18 17h6"/></svg>
         <h3>Reports &amp; Documentation</h3>
         <p>Survey reports, inspection records and quantity sheets in MS Word and Excel that an engineer can sign off without chasing details.</p>
+        <ul class="gets"><li>Survey reports</li><li>Inspection records</li><li>Quantity sheets in Word and Excel</li></ul>
+        <a class="ask" href="#contact">Ask about this →</a>
       </article>
     </div>
+    <p class="cta-line reveal">Need something that is not on this list? <a href="#contact">Tell me about your project →</a></p>
   </div>
 </section>
 
-<section class="section alt" id="skills">
+<section class="section alt" id="why">
   <div class="wrap">
     <div class="head reveal">
-      <p class="mono eyebrow">04 — Skills</p>
-      <h2>Instruments and Software I Work With</h2>
-      <p class="sub">The equipment I have run on site and the tools I use at the desk.</p>
+      <p class="mono eyebrow">02 — Why Hire Me</p>
+      <h2>Four Reasons Clients Can Rely on Me</h2>
     </div>
-    <div class="skill-groups">
-      <div class="skill-group reveal">
-        <h3>Survey Instruments</h3>
-        <ul class="chips">
-          <li>Topcon Hiper VR GNSS</li><li>Sokkia GPS</li><li>Leica TS05 / TS06 / TS11</li><li>Topcon GTS / ES / GM</li><li>Sokkia CX</li><li>Nikon DTM</li><li>Auto levels</li>
-        </ul>
-      </div>
-      <div class="skill-group reveal">
-        <h3>Survey Methods</h3>
-        <ul class="chips">
-          <li>Topographic survey</li><li>Setting-out / stake-out</li><li>Control points</li><li>As-built survey</li><li>Volume computation</li><li>Pipeline &amp; road alignment</li>
-        </ul>
-      </div>
-      <div class="skill-group reveal">
-        <h3>CAD &amp; Office</h3>
-        <ul class="chips">
-          <li>AutoCAD</li><li>Autodesk Civil 3D</li><li>Microsoft Excel</li><li>Microsoft Word</li><li>Shop drawings</li><li>Quantity sheets</li>
-        </ul>
-      </div>
-      <div class="skill-group reveal">
-        <h3>Development</h3>
-        <ul class="chips">
-          <li>Claude Code</li><li>AI-assisted development</li><li>Web tools &amp; systems</li><li>Git &amp; GitHub</li><li>GitHub Pages</li>
-        </ul>
-      </div>
+    <div class="why-grid">
+      <article class="why reveal">
+        <b>20+</b>
+        <h3>Years on live sites</h3>
+        <p>I have been the surveyor who sets out from the drawing, so I know what a site team needs from one.</p>
+      </article>
+      <article class="why reveal">
+        <b>14</b>
+        <h3>Years with one contractor</h3>
+        <p>With Nesma &amp; Partners from 2012 to 2026, across seven projects in Saudi Arabia.</p>
+      </article>
+      <article class="why reveal">
+        <b>ID ✓</b>
+        <h3>Verified identity</h3>
+        <p>Government ID and address verified on OnlineJobs.ph. Certificates of employment available on request.</p>
+      </article>
+      <article class="why reveal">
+        <b>4 in 1</b>
+        <h3>Survey, estimate, draft, build</h3>
+        <p>One person for the field data, the quantities, the drawings and the tool that automates them.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -226,7 +212,7 @@
 <section class="section" id="projects">
   <div class="wrap">
     <div class="head reveal">
-      <p class="mono eyebrow">05 — Projects</p>
+      <p class="mono eyebrow">03 — Projects</p>
       <h2>Projects That Define My Career</h2>
       <p class="sub">Real sites, real clients. Every figure comes from my employment record.</p>
     </div>
@@ -296,36 +282,216 @@
       </article>
       <article class="project reveal" data-cat="dev">
         <p class="mono p-tag">Development · 2026</p>
-        <h3>This Portfolio &amp; Volume Tool</h3>
-        <p>This website and the earthwork volume calculator below, built with Claude Code and published on GitHub Pages.</p>
+        <h3>This Portfolio &amp; Four Live Tools</h3>
+        <p>This website and the four calculators below (earthwork volume, area by coordinates, bearing and distance, concrete take-off), built with Claude Code and published on GitHub Pages.</p>
         <p class="p-fact">Live, working software you can try on this page</p>
-        <ul class="tags"><li>Claude Code</li><li>GitHub Pages</li><li>Web tool</li></ul>
+        <ul class="tags"><li>Claude Code</li><li>GitHub Pages</li><li>Web tools</li></ul>
       </article>
     </div>
+    <p class="cta-line reveal">Want the same care on your project? <a href="#contact">Hire me →</a></p>
   </div>
 </section>
 
-<section class="section dark" id="tool">
+<section class="section dark" id="tools">
   <div class="wrap">
     <div class="head reveal">
-      <p class="mono eyebrow">06 — Live Tool</p>
-      <h2>Earthwork Volume Calculator</h2>
-      <p class="sub">Average end area method, the same computation I do for cut and fill quantities. Edit the stations and areas to see the volumes update.</p>
+      <p class="mono eyebrow">04 — Live Tools</p>
+      <h2>Try My Work Before You Hire Me</h2>
+      <p class="sub">Four working calculators I built with Claude Code. They run the same computations I do for survey and quantity work. Change any number and the result updates.</p>
     </div>
-    <div class="tool reveal">
-      <div class="tool-table">
-        <table>
-          <thead><tr><th scope="col">Station (m)</th><th scope="col">Section area (m²)</th><th scope="col">Volume to next (m³)</th><th><span class="sr">Remove</span></th></tr></thead>
-          <tbody id="volRows"></tbody>
-        </table>
-        <button class="btn btn-ghost btn-sm" id="addRow" type="button">+ Add station</button>
+    <div class="reveal">
+      <div class="tabs" role="tablist" aria-label="Live tools">
+        <button class="tab on" type="button" role="tab" id="tab-vol" aria-controls="panel-vol" aria-selected="true" data-tab="vol">Earthwork Volume</button>
+        <button class="tab" type="button" role="tab" id="tab-area" aria-controls="panel-area" aria-selected="false" data-tab="area">Area by Coordinates</button>
+        <button class="tab" type="button" role="tab" id="tab-inv" aria-controls="panel-inv" aria-selected="false" data-tab="inv">Bearing &amp; Distance</button>
+        <button class="tab" type="button" role="tab" id="tab-conc" aria-controls="panel-conc" aria-selected="false" data-tab="conc">Concrete Take-Off</button>
       </div>
-      <div class="tool-out">
-        <p class="mono">TOTAL VOLUME</p>
-        <p class="total"><span id="volTotal">0</span> m³</p>
-        <p class="mono small" id="volMeta">—</p>
-        <svg id="volChart" viewBox="0 0 320 120" role="img" aria-label="Cross-section areas along the alignment"></svg>
-        <p class="formula mono">V = (A₁ + A₂) ÷ 2 × L</p>
+
+      <div class="panel" id="panel-vol" role="tabpanel" aria-labelledby="tab-vol">
+        <p class="tool-note">Cut or fill volume along an alignment by the average end area method. Enter each station and its cross-section area.</p>
+        <div class="tool">
+          <div class="tool-table">
+            <table>
+              <thead><tr><th scope="col">Station (m)</th><th scope="col">Section area (m²)</th><th scope="col" class="volh">Volume to next (m³)</th><th><span class="sr">Remove</span></th></tr></thead>
+              <tbody id="volRows"></tbody>
+            </table>
+            <button class="btn btn-ghost btn-sm" id="addRow" type="button">+ Add station</button>
+          </div>
+          <div class="tool-out">
+            <p class="mono">TOTAL VOLUME</p>
+            <p class="total"><span id="volTotal">0</span> m³</p>
+            <p class="mono small" id="volMeta">—</p>
+            <svg id="volChart" viewBox="0 0 320 120" role="img" aria-label="Cross-section areas along the alignment"></svg>
+            <p class="formula mono">V = (A₁ + A₂) ÷ 2 × L</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-area" role="tabpanel" aria-labelledby="tab-area" hidden>
+        <p class="tool-note">Area and perimeter of a lot or boundary from its corner coordinates, entered in order around the boundary.</p>
+        <div class="tool">
+          <div class="tool-table">
+            <table>
+              <thead><tr><th scope="col">Point</th><th scope="col">Easting (m)</th><th scope="col">Northing (m)</th><th><span class="sr">Remove</span></th></tr></thead>
+              <tbody id="ptRows"></tbody>
+            </table>
+            <button class="btn btn-ghost btn-sm" id="addPt" type="button">+ Add point</button>
+          </div>
+          <div class="tool-out">
+            <p class="mono">AREA</p>
+            <p class="total"><span id="areaTotal">0</span> m²</p>
+            <p class="mono small" id="areaMeta">—</p>
+            <svg id="areaPlot" viewBox="0 0 320 200" role="img" aria-label="Plot of the boundary"></svg>
+            <p class="formula mono">A = ½ |Σ (Eᵢ·Nᵢ₊₁ − Eᵢ₊₁·Nᵢ)|</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-inv" role="tabpanel" aria-labelledby="tab-inv" hidden>
+        <p class="tool-note">Distance, azimuth and bearing between two points, the inverse computation used to check a setting-out line.</p>
+        <div class="tool">
+          <div class="tool-table">
+            <div class="pt-grid">
+              <fieldset>
+                <legend class="mono">From point</legend>
+                <label>Easting (m)<input id="invE1" type="number" step="any" inputmode="decimal" value="1000"></label>
+                <label>Northing (m)<input id="invN1" type="number" step="any" inputmode="decimal" value="5000"></label>
+              </fieldset>
+              <fieldset>
+                <legend class="mono">To point</legend>
+                <label>Easting (m)<input id="invE2" type="number" step="any" inputmode="decimal" value="1042.5"></label>
+                <label>Northing (m)<input id="invN2" type="number" step="any" inputmode="decimal" value="5008.2"></label>
+              </fieldset>
+            </div>
+          </div>
+          <div class="tool-out">
+            <p class="mono">DISTANCE</p>
+            <p class="total"><span id="invDist">0</span> m</p>
+            <dl class="kv">
+              <div><dt>Azimuth</dt><dd id="invAz">—</dd></div>
+              <div><dt>Bearing</dt><dd id="invBrg">—</dd></div>
+              <div><dt>ΔE / ΔN</dt><dd id="invD">—</dd></div>
+            </dl>
+            <svg id="invPlot" viewBox="0 0 320 120" role="img" aria-label="Direction of the line from north"></svg>
+            <p class="formula mono">Az = atan2(ΔE, ΔN) · D = √(ΔE² + ΔN²)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="panel-conc" role="tabpanel" aria-labelledby="tab-conc" hidden>
+        <p class="tool-note">Concrete volume for footings, columns, beams and slabs, with a waste allowance. Enter the size of one piece and how many there are.</p>
+        <div class="tool">
+          <div class="tool-table">
+            <table class="wide">
+              <thead><tr><th scope="col">Item</th><th scope="col">L (m)</th><th scope="col">W (m)</th><th scope="col">H (m)</th><th scope="col">Qty</th><th scope="col" class="volh">m³</th><th><span class="sr">Remove</span></th></tr></thead>
+              <tbody id="concRows"></tbody>
+            </table>
+            <button class="btn btn-ghost btn-sm" id="addConc" type="button">+ Add item</button>
+          </div>
+          <div class="tool-out">
+            <p class="mono">CONCRETE TO ORDER</p>
+            <p class="total"><span id="concTotal">0</span> m³</p>
+            <p class="mono small" id="concMeta">—</p>
+            <label class="waste">Waste allowance (%)<input id="concWaste" type="number" step="any" min="0" inputmode="decimal" value="5"></label>
+            <svg id="concChart" viewBox="0 0 320 110" role="img" aria-label="Volume per item"></svg>
+            <p class="formula mono">V = L × W × H × Qty</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="cta-line reveal">Need a tool like these for your own team? <a href="#contact">Tell me what it should compute →</a></p>
+  </div>
+</section>
+
+<section class="section alt" id="process">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="mono eyebrow">05 — How It Works</p>
+      <h2>Four Steps from Your Files to Finished Work</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span class="num mono">01</span><h3>Send me your files</h3><p>Drawings, field data or a short description of what you need.</p></li>
+      <li class="reveal"><span class="num mono">02</span><h3>I confirm the scope</h3><p>I reply with what I need from you, what you will receive and when.</p></li>
+      <li class="reveal"><span class="num mono">03</span><h3>I do the work</h3><p>In AutoCAD, Civil 3D and Excel, and I check the numbers before I send them.</p></li>
+      <li class="reveal"><span class="num mono">04</span><h3>You get usable files</h3><p>DWG, PDF and Excel files, revised from your comments.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap two-col">
+    <div class="reveal">
+      <p class="mono eyebrow">06 — About</p>
+      <h2>I’m Joenivell Rozarito</h2>
+      <p>A Land Surveyor and Civil Engineering graduate based in La Union, Philippines. I have spent more than two decades on site, turning design drawings into exact positions on the ground for Saudi Aramco pipelines, NEOM mountain roads, the Riyadh Metro, the Qatargas 2 project and high-rise towers in Metro Manila.</p>
+      <p>Site work taught me to be exact, to document everything and to finish what I start. I bring the same habits to desk work: quantity estimates, architectural and plumbing drawings, and software tools I build with Claude Code to make engineering work faster.</p>
+      <p>I am open to remote and freelance work with contractors, engineering firms and small businesses, and to on-site surveying roles.</p>
+    </div>
+    <aside class="fieldbook reveal" aria-label="Quick facts">
+      <p class="mono fb-title">FIELD BOOK · PAGE 01</p>
+      <dl>
+        <div><dt>Role</dt><dd>Land Surveyor</dd></div>
+        <div><dt>Degree</dt><dd>BS Civil Engineering, University of the Visayas</dd></div>
+        <div><dt>Experience</dt><dd>2003 – present</dd></div>
+        <div><dt>Sectors</dt><dd>Oil &amp; gas, infrastructure, buildings</dd></div>
+        <div><dt>Software</dt><dd>AutoCAD, Civil 3D, Excel, Claude Code</dd></div>
+        <div><dt>Base</dt><dd>Tubao, La Union, PH (UTC+8)</dd></div>
+        <div><dt>Status</dt><dd><span class="dot"></span>Available now, full-time</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="section alt" id="journey">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="mono eyebrow">07 — Journey</p>
+      <h2>From Cubao to the Mountains of NEOM</h2>
+      <p class="sub">Every station on the line, in order.</p>
+    </div>
+    <ol class="timeline">
+      <li class="reveal"><span class="mono yr">1997 – 2003</span><div><h3>BS Civil Engineering, University of the Visayas</h3><p>The engineering foundation behind everything that followed.</p></div></li>
+      <li class="reveal"><span class="mono yr">2003 – 2005</span><div><h3>Surveyor, ARDJ Builders</h3><p>First site: building construction at Araneta Center, including the Gateway Mall in Cubao, Quezon City.</p></div></li>
+      <li class="reveal"><span class="mono yr">2005 – 2006</span><div><h3>Project Surveyor, CE Construction Corporation</h3><p>High-rise building project in Makati for Robinsons Land Corporation.</p></div></li>
+      <li class="reveal"><span class="mono yr">2006 – 2008</span><div><h3>Land Surveyor, WGI–AJES Consortium</h3><p>Pipelines and port facilities on the Qatargas 2 project, Ras Laffan Industrial City, Qatar.</p></div></li>
+      <li class="reveal"><span class="mono yr">2009 – 2011</span><div><h3>Land Surveyor, Haef Al-Khatani Cont. Est.</h3><p>Tunnels, roads, runways and bridges in Riyadh for the Arriyadh Development Authority, plus volume and quantity estimation and shop drawings.</p></div></li>
+      <li class="reveal"><span class="mono yr">2012 – 2026</span><div><h3>Land Surveyor, Nesma &amp; Partners Contracting</h3><p>Fourteen years across Saudi Arabia: SADARA Jubail, Najran Cement, Saudi Aramco SGU, Riyadh Metro, KAMC maternity hospital, NEOM mountain roads and Trojena, and the Fadhili Gas Plant pipelines.</p></div></li>
+      <li class="reveal now"><span class="mono yr">2026 →</span><div><h3>Freelance: Surveying, Estimation &amp; Systems</h3><p>Remote survey drafting and data processing, estimates and drawings, and software tools built with Claude Code.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="mono eyebrow">08 — Skills</p>
+      <h2>Instruments and Software I Work With</h2>
+      <p class="sub">The equipment I have run on site and the tools I use at the desk.</p>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group reveal">
+        <h3>Survey Instruments</h3>
+        <ul class="chips">
+          <li>Topcon Hiper VR GNSS</li><li>Sokkia GPS</li><li>Leica TS05 / TS06 / TS11</li><li>Topcon GTS / ES / GM</li><li>Sokkia CX</li><li>Nikon DTM</li><li>Auto levels</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Survey Methods</h3>
+        <ul class="chips">
+          <li>Topographic survey</li><li>Setting-out / stake-out</li><li>Control points</li><li>As-built survey</li><li>Volume computation</li><li>Pipeline &amp; road alignment</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3>CAD &amp; Office</h3>
+        <ul class="chips">
+          <li>AutoCAD</li><li>Autodesk Civil 3D</li><li>Microsoft Excel</li><li>Microsoft Word</li><li>Shop drawings</li><li>Quantity sheets</li>
+        </ul>
+      </div>
+      <div class="skill-group reveal">
+        <h3>Development</h3>
+        <ul class="chips">
+          <li>Claude Code</li><li>AI-assisted development</li><li>Web tools &amp; systems</li><li>Git &amp; GitHub</li><li>GitHub Pages</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -334,7 +500,7 @@
 <section class="section alt" id="credentials">
   <div class="wrap">
     <div class="head reveal">
-      <p class="mono eyebrow">07 — Credentials</p>
+      <p class="mono eyebrow">09 — Credentials</p>
       <h2>Education and Verification</h2>
     </div>
     <div class="creds">
@@ -362,15 +528,52 @@
   </div>
 </section>
 
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="mono eyebrow">10 — FAQ</p>
+      <h2>Questions Clients Ask First</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal" open>
+        <summary>Do you work remotely?</summary>
+        <p>Yes. I work from La Union, Philippines (UTC+8) and I am available full-time.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>What do you need from me to start?</summary>
+        <p>Your drawings or field data (DWG, PDF, CSV or Excel), the output you want and your deadline.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>What files will I get back?</summary>
+        <p>DWG and PDF drawings, Excel quantity sheets and Word reports, depending on the job.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Can you also work on site?</summary>
+        <p>Yes. I have worked on site in the Philippines, Qatar and Saudi Arabia since 2003, and I am open to on-site surveying roles.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Do you sign or seal plans?</summary>
+        <p>My work is survey, drafting and quantity support. Plans that need a professional seal should be reviewed and signed by your project’s licensed engineer, architect or master plumber.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>How do I hire you?</summary>
+        <p>Message me on <a href="https://www.linkedin.com/in/joenivell-rozarito-a10663454/" target="_blank" rel="noopener">LinkedIn</a>, or hire me through my verified <a href="https://www.onlinejobs.ph/jobseekers/info/5568031" target="_blank" rel="noopener">OnlineJobs.ph profile</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section class="section contact" id="contact">
   <div class="wrap">
-    <p class="mono eyebrow reveal">08 — Contact</p>
+    <p class="mono eyebrow reveal">11 — Hire Me</p>
     <h2 class="reveal">Have a project that needs exact numbers?</h2>
     <p class="sub reveal">Survey drafting, estimates, drawings or a custom tool for your team. Message me and I will reply with what I need to start.</p>
+    <p class="avail mono reveal"><span class="dot live"></span>Available now · Full-time · Remote<span class="tz">&nbsp;(UTC+8)</span></p>
     <div class="hero-cta reveal">
       <a class="btn btn-accent" href="https://www.linkedin.com/in/joenivell-rozarito-a10663454/" target="_blank" rel="noopener">Message on LinkedIn</a>
       <a class="btn btn-ghost" href="https://www.onlinejobs.ph/jobseekers/info/5568031" target="_blank" rel="noopener">Hire via OnlineJobs.ph</a>
       <a class="btn btn-ghost" href="https://github.com/rozaritojoenivell-ctrl" target="_blank" rel="noopener">GitHub</a>
+      <button class="btn btn-ghost" id="copyLink" type="button">Copy Portfolio Link</button>
     </div>
   </div>
 </section>
@@ -380,6 +583,11 @@
   <p>© <span id="yr">2026</span> Joenivell Rozarito · Tubao, La Union, Philippines</p>
   <p class="mono">Built with Claude Code · Hosted on GitHub Pages</p>
 </footer>
+
+<div class="hire-bar" id="hireBar">
+  <span class="mono"><span class="dot live"></span>Available now</span>
+  <a class="btn btn-accent btn-sm" href="#contact">Hire Me</a>
+</div>
 
 <script src="script.js"></script>
 </body>

@@ -8,7 +8,17 @@
   const nav = $('#nav');
   const menuBtn = $('#menuBtn');
   const navLinks = $('#navLinks');
-  const onScroll = () => nav.classList.toggle('solid', window.scrollY > 40);
+  const progress = $('#progress');
+  const hireBar = $('#hireBar');
+  let contactVisible = false;
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav.classList.toggle('solid', y > 40);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+    hireBar.classList.toggle('show', y > window.innerHeight * 0.7 && !contactVisible);
+  };
+  new IntersectionObserver(([en]) => { contactVisible = en.isIntersecting; onScroll(); }).observe($('#contact'));
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
   const closeMenu = () => { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
@@ -34,7 +44,7 @@
 
   /* ---------- Rotating role ---------- */
   const roleEl = $('#role');
-  const roles = ['Land Surveyor', 'Quantity Estimator', 'CAD & Civil 3D Drafter', 'Systems Developer'];
+  const roles = ['Land Surveyor?', 'Quantity Estimator?', 'CAD & Civil 3D Drafter?', 'Systems Developer?'];
   if (!reduceMotion) {
     let ri = 0, ci = roles[0].length, deleting = true;
     const tick = () => {
@@ -247,6 +257,182 @@
     render();
   });
   render();
+
+  /* ---------- Tool tabs ---------- */
+  const tabs = $$('.tab');
+  const selectTab = tab => tabs.forEach(t => {
+    const on = t === tab;
+    t.classList.toggle('on', on);
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    $('#panel-' + t.dataset.tab).hidden = !on;
+  });
+  tabs.forEach((tab, i) => {
+    tab.tabIndex = i === 0 ? 0 : -1;
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      selectTab(next); next.focus();
+    });
+  });
+  const f3 = n => n.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---------- Area by coordinates ---------- */
+  const ptRows = $('#ptRows'), areaTotal = $('#areaTotal'), areaMeta = $('#areaMeta'), areaPlot = $('#areaPlot');
+  let pts = [
+    { e: 1000, n: 5000 }, { e: 1042.5, n: 5008.2 }, { e: 1051.3, n: 5046.7 }, { e: 1012.8, n: 5061.4 }, { e: 992.4, n: 5031.9 }
+  ];
+  function areaCompute() {
+    const o = pts[0];
+    let twice = 0, per = 0;
+    pts.forEach((p, i) => {
+      const q = pts[(i + 1) % pts.length];
+      twice += (p.e - o.e) * (q.n - o.n) - (q.e - o.e) * (p.n - o.n);
+      per += Math.hypot(q.e - p.e, q.n - p.n);
+    });
+    const area = Math.abs(twice) / 2;
+    areaTotal.textContent = f2(area);
+    areaMeta.textContent = `${(area / 10000).toFixed(4)} ha · perimeter ${f2(per)} m · ${pts.length} points`;
+    const w = 320, h = 200, pad = 26;
+    const es = pts.map(p => p.e), ns = pts.map(p => p.n);
+    const minE = Math.min(...es), minN = Math.min(...ns);
+    const spanE = Math.max(...es) - minE, spanN = Math.max(...ns) - minN;
+    const sc = Math.min((w - pad * 2) / Math.max(spanE, 1e-9), (h - pad * 2) / Math.max(spanN, 1e-9));
+    const offX = (w - spanE * sc) / 2, offY = (h - spanN * sc) / 2;
+    const xy = pts.map(p => [offX + (p.e - minE) * sc, h - offY - (p.n - minN) * sc]);
+    const cx = xy.reduce((s, p) => s + p[0], 0) / xy.length, cy = xy.reduce((s, p) => s + p[1], 0) / xy.length;
+    areaPlot.innerHTML =
+      `<polygon points="${xy.map(p => p.map(n => n.toFixed(1)).join(',')).join(' ')}" fill="rgba(255,106,26,.18)" stroke="#ff6a1a" stroke-width="2" stroke-linejoin="round"/>` +
+      xy.map((p, i) => {
+        const d = Math.hypot(p[0] - cx, p[1] - cy) || 1;
+        const lx = p[0] + (p[0] - cx) / d * 13, ly = p[1] + (p[1] - cy) / d * 13 + 4;
+        return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="#ff6a1a"/>` +
+          `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="#6fb3a6">P${i + 1}</text>`;
+      }).join('');
+  }
+  function areaRender() {
+    ptRows.innerHTML = '';
+    pts.forEach((p, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        `<td class="lbl">P${i + 1}</td>` +
+        `<td><input type="number" step="any" inputmode="decimal" value="${p.e}" aria-label="Point ${i + 1} easting in metres"></td>` +
+        `<td><input type="number" step="any" inputmode="decimal" value="${p.n}" aria-label="Point ${i + 1} northing in metres"></td>` +
+        `<td><button class="rm" type="button" aria-label="Remove point ${i + 1}">×</button></td>`;
+      const [eIn, nIn] = $$('input', tr);
+      eIn.addEventListener('input', () => { p.e = num(eIn.value); areaCompute(); });
+      nIn.addEventListener('input', () => { p.n = num(nIn.value); areaCompute(); });
+      $('.rm', tr).addEventListener('click', () => {
+        if (pts.length <= 3) return;
+        pts.splice(i, 1); areaRender();
+      });
+      ptRows.appendChild(tr);
+    });
+    areaCompute();
+  }
+  $('#addPt').addEventListener('click', () => {
+    const a = pts[pts.length - 1], b = pts[0];
+    pts.push({ e: +((a.e + b.e) / 2).toFixed(3), n: +((a.n + b.n) / 2).toFixed(3) });
+    areaRender();
+  });
+  areaRender();
+
+  /* ---------- Bearing and distance (inverse) ---------- */
+  const invIn = ['invE1', 'invN1', 'invE2', 'invN2'].map(id => $('#' + id));
+  const dms = secs => {
+    const d = Math.floor(secs / 3600), m = Math.floor((secs % 3600) / 60), s = secs % 60;
+    return `${d}°${String(m).padStart(2, '0')}′${String(s).padStart(2, '0')}″`;
+  };
+  function invCompute() {
+    const [e1, n1, e2, n2] = invIn.map(el => num(el.value));
+    const dE = e2 - e1, dN = n2 - n1, dist = Math.hypot(dE, dN);
+    $('#invDist').textContent = f3(dist);
+    $('#invD').textContent = `${f3(dE)} / ${f3(dN)}`;
+    const plot = $('#invPlot');
+    const dial = '<circle cx="160" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.22)"/>' +
+      '<path d="M160 8v12M160 100v12M108 60h12M200 60h12" stroke="rgba(255,255,255,.35)"/>' +
+      '<text x="222" y="64" font-size="11" font-family="JetBrains Mono, monospace" fill="rgba(255,255,255,.55)">E</text>' +
+      '<text x="92" y="64" font-size="11" font-family="JetBrains Mono, monospace" fill="rgba(255,255,255,.55)">W</text>' +
+      '<text x="168" y="13" font-size="11" font-family="JetBrains Mono, monospace" fill="#6fb3a6">N</text>';
+    if (dist === 0) {
+      $('#invAz').textContent = '—'; $('#invBrg').textContent = '—';
+      plot.innerHTML = dial;
+      return;
+    }
+    let az = Math.atan2(dE, dN) * 180 / Math.PI;
+    if (az < 0) az += 360;
+    const s = Math.round(az * 3600) % 1296000;
+    $('#invAz').textContent = dms(s);
+    $('#invBrg').textContent =
+      s <= 324000 ? `N ${dms(s)} E` :
+      s <= 648000 ? `S ${dms(648000 - s)} E` :
+      s <= 972000 ? `S ${dms(s - 648000)} W` : `N ${dms(1296000 - s)} W`;
+    plot.innerHTML = dial +
+      `<g transform="rotate(${az.toFixed(3)} 160 60)"><path d="M160 60V20" stroke="#ff6a1a" stroke-width="2.5" stroke-linecap="round"/><path d="M160 12l-6 11h12z" fill="#ff6a1a"/></g>` +
+      '<circle cx="160" cy="60" r="3.5" fill="#fff"/>';
+  }
+  invIn.forEach(el => el.addEventListener('input', invCompute));
+  invCompute();
+
+  /* ---------- Concrete take-off ---------- */
+  const concRows = $('#concRows'), concTotal = $('#concTotal'), concMeta = $('#concMeta'), concChart = $('#concChart'), concWaste = $('#concWaste');
+  let items = [
+    { name: 'Footing', l: 1.2, w: 1.2, h: 0.3, q: 8 },
+    { name: 'Column', l: 0.3, w: 0.3, h: 3, q: 8 },
+    { name: 'Slab on grade', l: 6, w: 4, h: 0.1, q: 1 }
+  ];
+  function concCompute() {
+    const vols = items.map(it => it.l * it.w * it.h * it.q);
+    const net = vols.reduce((a, b) => a + b, 0);
+    const waste = Math.max(0, num(concWaste.value));
+    $$('td.vol', concRows).forEach((td, i) => { td.textContent = f2(vols[i]); });
+    concTotal.textContent = f2(net * (1 + waste / 100));
+    concMeta.textContent = `net ${f2(net)} m³ + ${waste}% waste · ${items.length} items`;
+    const maxV = Math.max(1e-9, ...vols), rowH = Math.min(26, 104 / items.length);
+    concChart.innerHTML = items.map((it, i) => {
+      const y = 3 + i * rowH, bw = Math.max(2, vols[i] / maxV * 200);
+      return `<text x="0" y="${(y + rowH * 0.62).toFixed(1)}" font-size="10.5" font-family="JetBrains Mono, monospace" fill="rgba(255,255,255,.6)">${esc(it.name).slice(0, 14)}</text>` +
+        `<rect x="106" y="${(y + 3).toFixed(1)}" width="${bw.toFixed(1)}" height="${(rowH - 8).toFixed(1)}" rx="3" fill="#ff6a1a"/>`;
+    }).join('');
+  }
+  function concRender() {
+    concRows.innerHTML = '';
+    items.forEach((it, i) => {
+      const tr = document.createElement('tr');
+      const cell = (k, label) => `<td><input type="number" step="any" min="0" inputmode="decimal" value="${it[k]}" data-k="${k}" aria-label="Item ${i + 1} ${label}"></td>`;
+      tr.innerHTML =
+        `<td><input class="txt" type="text" value="${esc(it.name)}" aria-label="Item ${i + 1} name"></td>` +
+        cell('l', 'length in metres') + cell('w', 'width in metres') + cell('h', 'height or thickness in metres') + cell('q', 'quantity') +
+        `<td class="vol">—</td>` +
+        `<td><button class="rm" type="button" aria-label="Remove item ${i + 1}">×</button></td>`;
+      $('.txt', tr).addEventListener('input', e => { it.name = e.target.value; concCompute(); });
+      $$('input[data-k]', tr).forEach(inp => inp.addEventListener('input', () => { it[inp.dataset.k] = Math.max(0, num(inp.value)); concCompute(); }));
+      $('.rm', tr).addEventListener('click', () => {
+        if (items.length <= 1) return;
+        items.splice(i, 1); concRender();
+      });
+      concRows.appendChild(tr);
+    });
+    concCompute();
+  }
+  $('#addConc').addEventListener('click', () => { items.push({ name: 'Beam', l: 4, w: 0.25, h: 0.4, q: 1 }); concRender(); });
+  concWaste.addEventListener('input', concCompute);
+  concRender();
+
+  /* ---------- Copy portfolio link ---------- */
+  const copyBtn = $('#copyLink');
+  if (navigator.clipboard) {
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(location.origin + location.pathname).then(() => {
+        copyBtn.textContent = 'Link Copied ✓';
+        setTimeout(() => { copyBtn.textContent = 'Copy Portfolio Link'; }, 2200);
+      }).catch(() => {});
+    });
+  } else {
+    copyBtn.hidden = true;
+  }
 
   $('#yr').textContent = new Date().getFullYear();
 })();
