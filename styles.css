@@ -410,6 +410,46 @@ a { color: inherit; }
 .faq-item p { margin: 0; padding: 0 24px 22px; color: #3c4a57; max-width: 700px; }
 .faq-item a { color: var(--accent-dark); font-weight: 600; }
 
+/* Journey: traverse line that draws as you scroll */
+.timeline { --p: 0; }
+.timeline::after { content: ""; position: absolute; left: 156px; top: 8px; width: 4px; height: calc((100% - 16px) * var(--p)); background: var(--accent); border-radius: 4px; }
+.timeline li.tl-marker { position: absolute; display: block; left: 158px; top: calc(8px + (100% - 16px) * var(--p)); width: 34px; height: 34px; margin: -17px 0 0 -17px; padding: 0; border-radius: 50%; background: var(--ink); color: var(--accent); box-shadow: 0 0 0 5px rgba(255,106,26,.22); z-index: 2; }
+.timeline li.tl-marker::before { display: none; }
+.tl-marker svg { display: block; width: 100%; height: 100%; padding: 6px; animation: sweep 6s linear infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+.timeline li.passed::before { background: var(--accent); border-color: var(--accent); }
+@media (min-width: 761px) {
+  .timeline::before { left: 50%; margin-left: -1px; }
+  .timeline::after { left: 50%; margin-left: -2px; }
+  .timeline li.tl-marker { left: 50%; }
+  .timeline li:not(.tl-marker) {
+    display: block; padding: 22px 26px; margin: 0 calc(50% + 44px) 26px 0;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 18px 40px -30px rgba(12,23,34,.55);
+  }
+  .timeline li:not(.tl-marker):nth-child(even) { margin: 0 0 26px calc(50% + 44px); }
+  .timeline li:not(.tl-marker)::before { left: auto; right: -53px; top: 26px; }
+  .timeline li:not(.tl-marker):nth-child(even)::before { right: auto; left: -53px; }
+  .timeline li.reveal:nth-child(odd) { transform: translateX(-46px); }
+  .timeline li.reveal:nth-child(even) { transform: translateX(46px); }
+  .timeline li.reveal.in { transform: none; }
+  .timeline .yr { display: inline-block; text-align: left; padding: 4px 11px; margin-bottom: 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); color: var(--accent-dark); font-size: 12px; }
+}
+
+/* Floating dock */
+.dock {
+  position: fixed; left: 50%; bottom: 18px; z-index: 44; display: flex; gap: 2px; padding: 6px;
+  border-radius: 999px; background: rgba(12,23,34,.9); border: 1px solid rgba(255,255,255,.14);
+  backdrop-filter: blur(10px); box-shadow: 0 18px 40px -18px rgba(0,0,0,.6);
+  transform: translate(-50%, 140%); transition: transform .35s ease;
+}
+.dock.show { transform: translate(-50%, 0); }
+.dock a { display: grid; justify-items: center; gap: 3px; min-width: 66px; padding: 7px 10px 6px; border-radius: 999px; text-decoration: none; color: rgba(255,255,255,.7); font: 600 10.5px var(--body); transition: background .2s ease, color .2s ease, transform .2s ease; }
+.dock a span { font-size: 14px; line-height: 1; }
+.dock a:hover { color: #fff; transform: translateY(-3px); }
+.dock a.active { background: var(--accent); color: #fff; }
+.tilt { transition: transform .15s ease, box-shadow .2s ease, border-color .2s ease; will-change: transform; }
+
 /* Mobile hire bar */
 .hire-bar {
   position: fixed; inset: auto 0 0 0; z-index: 45; display: none; align-items: center; justify-content: space-between; gap: 12px;
@@ -456,6 +496,10 @@ a { color: inherit; }
   .foot { padding-bottom: 84px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .timeline::before { left: 7px; }
+  .timeline::after { left: 6px; }
+  .timeline li.tl-marker { left: 8px; width: 26px; height: 26px; margin: -13px 0 0 -13px; padding: 0; }
+  .tl-marker svg { padding: 4px; }
+  .dock { display: none; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; padding-left: 34px; }
   .timeline li::before { left: 0; }
   .yr { text-align: left; }
@@ -470,7 +514,8 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .caret, .rec, .vf-play, .hero-inner > *, .dot.live, .panel { animation: none; }
-  .ticker ul { animation: none; }
+  .ticker ul, .tl-marker svg { animation: none; }
+  .timeline li.reveal { transform: none !important; }
   .ticker ul[aria-hidden] { display: none; }
   .ticker-track { overflow-x: auto; mask-image: none; -webkit-mask-image: none; }
   .hire-bar { transition: none; }

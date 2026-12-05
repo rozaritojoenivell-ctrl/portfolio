@@ -17,7 +17,16 @@
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
     hireBar.classList.toggle('show', y > window.innerHeight * 0.7 && !contactVisible);
+    dock.classList.toggle('show', y > window.innerHeight * 0.5);
+    const tb = timeline.getBoundingClientRect();
+    const p = Math.max(0, Math.min(1, (window.innerHeight * 0.55 - tb.top) / tb.height));
+    timeline.style.setProperty('--p', p.toFixed(4));
+    const lineY = tb.top + 8 + (tb.height - 16) * p;
+    stations.forEach(li => li.classList.toggle('passed', li.getBoundingClientRect().top + 26 <= lineY));
   };
+  const dock = $('#dock');
+  const timeline = $('.timeline');
+  const stations = $$('.timeline li:not(.tl-marker)');
   new IntersectionObserver(([en]) => { contactVisible = en.isIntersecting; onScroll(); }).observe($('#contact'));
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -31,13 +40,13 @@
 
   /* Scroll spy */
   const linkFor = {};
-  $$('.nav-links a[href^="#"]:not(.btn)').forEach(a => { linkFor[a.getAttribute('href').slice(1)] = a; });
+  const spyLinks = $$('.nav-links a[href^="#"]:not(.btn), .dock a');
+  spyLinks.forEach(a => { (linkFor[a.getAttribute('href').slice(1)] ||= []).push(a); });
   const spy = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (!en.isIntersecting) return;
-      Object.values(linkFor).forEach(a => a.classList.remove('active'));
-      const a = linkFor[en.target.id];
-      if (a) a.classList.add('active');
+      spyLinks.forEach(a => a.classList.remove('active'));
+      (linkFor[en.target.id] || []).forEach(a => a.classList.add('active'));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('main section[id]').forEach(s => spy.observe(s));
@@ -144,6 +153,19 @@
     });
   }, { threshold: 0.12 });
   $$('.reveal, [data-count]').forEach(el => io.observe(el));
+
+  /* ---------- 3D tilt on cards ---------- */
+  if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
+    $$('.card, .project, .disc, .why, .cred').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const b = el.getBoundingClientRect();
+        const rx = ((e.clientY - b.top) / b.height - 0.5) * -7, ry = ((e.clientX - b.left) / b.width - 0.5) * 7;
+        el.classList.add('tilt');
+        el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    });
+  }
 
   /* ---------- Intro video with chapter flow ---------- */
   const video = $('#introVideo');
